@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vezz Cell — Jual Beli iPhone Cimahi</title>
+  <meta name="description" content="Vezz Cell Cimahi — jual beli iPhone terpercaya. Cek IMEI, battery health, garansi toko, dan konsultasi gratis.">
+  <style>
+    :root{
+      --bg1:#0b1020;
+      --bg2:#071332;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --txt:#f3f6ff;
+      --muted: rgba(243,246,255,.7);
+      --muted2: rgba(243,246,255,.55);
+      --acc1:#7c4dff;
+      --acc2:#00d4ff;
+      --acc3:#2bff88;
+      --warn:#ffd24a;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--txt);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(124,77,255,.25), transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, rgba(0,212,255,.18), transparent 60%),
+        radial-gradient(900px 700px at 60% 90%, rgba(43,255,136,.12), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1160px;margin:0 auto;padding:22px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,19,50,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding:14px 22px; max-width:1160px; margin:0 auto;
+    }
+    .brand{display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.2px}
+    .logo{
+      width:36px; height:36px; border-radius:14px;
+      background: linear-gradient(135deg, var(--acc1), var(--acc2));
+      box-shadow: 0 10px 30px rgba(124,77,255,.25);
+      display:grid; place-items:center;
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .logo svg{width:18px;height:18px}
+    .menu{display:flex; gap:16px; color:var(--muted); font-weight:700}
+    .menu a{padding:10px 10px;border-radius:12px}
+    .menu a:hover{background:rgba(255,255,255,.07); color:var(--txt)}
+    .nav-cta{display:flex; gap:10px; align-items:center}
+    .chip{
+      font-size:12px; font-weight:800;
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      display:flex; align-items:center; gap:8px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;background:var(--acc3);
+      box-shadow: 0 0 18px rgba(43,255,136,.6);
+    }
+
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:18px; align-items:stretch;
+      margin-top:18px;
+    }
+    .panel{
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 240px at 20% 10%, rgba(124,77,255,.35), transparent 60%),
+                  radial-gradient(600px 240px at 80% 30%, rgba(0,212,255,.25), transparent 60%);
+      opacity:.45;
+      pointer-events:none;
+    }
+    .panel > *{position:relative}
+
+    h1{
+      margin:0 0 10px;
+      font-size:42px; line-height:1.08;
+      letter-spacing:-.7px;
+    }
+    .gradient-text{
+      background: linear-gradient(90deg, #ffffff, rgba(255,255,255,.78), rgba(0,212,255,.85));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .sub{color:var(--muted); line-height:1.7; margin:0}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .btn{
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:900;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; align-items:center; gap:10px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.22)}
+    .btn.primary{
+      background: linear-gradient(135deg, var(--acc1), var(--acc2));
+      border-color: transparent;
+      color:#06102a;
+      box-shadow: 0 18px 40px rgba(124,77,255,.20);
+    }
+    .btn.primary:hover{transform: translateY(-2px)}
+    .btn.warn{
+      background: linear-gradient(135deg, var(--warn), rgba(0,212,255,.55));
+      border-color: transparent;
+      color:#141414;
+    }
+
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .badge{
+      font-size:12px; font-weight:900;
+      padding:8px 10px; border-radius:999px;
+      background: rgba(255,255,255,.07);
+      border:1px dashed rgba(255,255,255,.18);
+      color: var(--muted);
+    }
+
+    .mini-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .mini-title h2{margin:0;font-size:16px}
+    .pill{
+      font-size:12px;font-weight:900;
+      padding:8px 10px;border-radius:999px;
+      background: rgba(0,212,255,.12);
+      border:1px solid rgba(0,212,255,.25);
+      color: rgba(205,246,255,.95);
+    }
+    .search{
+      width:100%;
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:var(--txt);
+      outline:none;
+    }
+    .search:focus{border-color: rgba(0,212,255,.45)}
+
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+    .card{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding:16px;
+      transition: transform .15s ease, border-color .15s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(0,212,255,.25)}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+    .muted2{color:var(--muted2)}
+    .price{font-weight:1000; font-size:16px}
+    .tag{
+      font-size:12px; font-weight:950;
+      padding:6px 10px;border-radius:999px;
+      background: rgba(124,77,255,.16);
+      border:1px solid rgba(124,77,255,.25);
+      color: rgba(230,224,255,.95);
+      white-space:nowrap;
+    }
+
+    .section-title{
+      display:flex; justify-content:space-between; align-items:end; gap:14px;
+      margin-top:26px;
+    }
+    .section-title h2{margin:0; font-size:20px}
+    .section-title span{color:var(--muted)}
+
+    .two-col{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}
+    .list{
+      margin:0; padding-left:18px; color:var(--muted); line-height:1.8;
+    }
+
+    .quote{
+      border-left: 3px solid rgba(0,212,255,.6);
+      padding-left:12px; color:var(--muted);
+      margin:0;
+    }
+
+    .faq details{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+      padding:14px;
+    }
+    .faq details + details{margin-top:10px}
+    .faq summary{
+      cursor:pointer;
+      font-weight:950;
+      color:var(--txt);
+    }
+    .faq p{margin:10px 0 0; color:var(--muted); line-height:1.7}
+
+    .mapbox{
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      min-height: 280px;
+    }
+    iframe{width:100%; height:320px; border:0}
+
+    .footer{
+      margin:28px 0 12px;
+      color:var(--muted);
+      font-size:13px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* Floating WA button */
+    .wa-float{
+      position:fixed; right:18px; bottom:18px; z-index:60;
+      display:flex; align-items:center; gap:10px;
+      background: linear-gradient(135deg, #25D366, rgba(43,255,136,.75));
+      color:#072012;
+      border:0;
+      padding:12px 14px;
+      border-radius: 999px;
+      font-weight:1000;
+      cursor:pointer;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      transition: transform .15s ease;
+    }
+    .wa-float:hover{transform: translateY(-2px)}
+    .wa-float svg{width:18px;height:18px}
+
+    @media (max-width:960px){
+      .hero, .two-col{grid-template-columns:1fr}
+      .menu{display:none}
+      h1{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M8 7.5C8 5.6 9.6 4 11.5 4h1C14.4 4 16 5.6 16 7.5V8H8v-.5Z" stroke="white" stroke-width="1.8" opacity=".95"/>
+            <path d="M7 8h10v9.5c0 1.4-1.1 2.5-2.5 2.5h-5C8.1 20 7 18.9 7 17.5V8Z" stroke="white" stroke-width="1.8" opacity=".95"/>
+            <path d="M10 12h4" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity=".95"/>
+          </svg>
+        </div>
+        <div>
+          <div>Vezz Cell</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:800;margin-top:2px;">Cimahi • Jual Beli iPhone</div>
+        </div>
+      </div>
+
+      <div class="menu">
+        <a href="#katalog">Katalog</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#testi">Testimoni</a>
+        <a href="#faq">FAQ</a>
+        <a href="#lokasi">Lokasi</a>
+      </div>
+
+      <div class="nav-cta">
+        <div class="chip"><span class="dot"></span> Ready Konsultasi</div>
+        <button class="btn primary" onclick="openWA('Halo Vezz Cell, saya mau tanya stok iPhone yang ready di Cimahi')">Chat WA</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <div class="panel">
+        <h1><span class="gradient-text">iPhone aman & worth it</span> buat kamu yang gak mau zonk.</h1>
+        <p class="sub">
+          Vezz Cell bantu kamu pilih iPhone sesuai kebutuhan: foto/video, kerja, atau harian.
+          Unit dijelaskan transparan (IMEI, battery health, kelengkapan), plus layanan yang enak buat tanya-tanya dulu.
+        </p>
+
+        <div class="cta">
+          <a class="btn primary" href="#katalog">Lihat Katalog Ready</a>
+          <button class="btn warn" onclick="openWA('Halo Vezz Cell, saya mau trade-in / jual iPhone ke toko')">Trade-in / Jual iPhone</button>
+          <a class="btn" href="#lokasi">Lihat Lokasi</a>
+        </div>
+
+        <div class="badges">
+          <span class="badge">✅ Cek IMEI</span>
+          <span class="badge">✅ Info Battery Health</span>
+          <span class="badge">✅ Garansi Toko</span>
+          <span class="badge">✅ Bonus (tergantung promo)</span>
+        </div>
+
+        <p class="quote" style="margin-top:16px;">
+          “Yang penting bukan iPhone paling mahal, tapi yang paling cocok sama kebutuhan & budget kamu.”
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="mini-title">
+          <h2>Quick Search</h2>
+          <span class="pill">Cari seri / budget</span>
+        </div>
+        <p class="muted" style="margin:10px 0 0; line-height:1.7;">
+          Ketik “iPhone 11”, “13”, “5 juta”, atau “battery 90%”.
+          (Ini contoh, kamu bisa ganti data stok kapan aja.)
+        </p>
+        <input id="q" class="search" placeholder="Contoh: iPhone 12 / 6 juta / fullset" oninput="render()"/>
+        <div id="mini" class="grid" style="grid-template-columns:1fr; margin-top:12px;"></div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="row">
+            <div>
+              <div style="font-weight:1000;">Kontak</div>
+              <div class="muted2" style="margin-top:4px;">WhatsApp / Telp: <b>08889610186</b></div>
+            </div>
+            <span class="tag">Fast Response</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEUNGGULAN -->
+    <div id="keunggulan" class="section-title">
+      <h2>Kenapa Vezz Cell?</h2>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <h3>Transparan</h3>
+          <span class="tag">No drama</span>
+        </div>
+        <div class="muted">Kondisi unit, battery health, dan kelengkapan dijelaskan dari awal biar jelas dan tenang.</div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <h3>Quality Check</h3>
+          <span class="tag">Aman</span>
+        </div>
+        <div class="muted">Bisa cek fungsi utama seperti kamera, Face ID, speaker, dan sinyal sebelum deal.</div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <h3>Rekomendasi Cocok</h3>
+          <span class="tag">Konsultasi</span>
+        </div>
+        <div class="muted">Kamu ceritain kebutuhan dan budget, kami bantu pilih seri yang paling worth it.</div>
+      </div>
+    </div>
+
+    <!-- KATALOG -->
+    <div id="katalog" class="section-title">
+      <h2>Katalog Ready Stock</h2>
+    </div>
+    <div id="list" class="grid"></div>
+
+    <!-- TESTIMONI + CHECKLIST -->
+    <div id="testi" class="section-title">
+      <h2>Yang orang suka dari Vezz Cell</h2>
+      <span>Feel “toko terpercaya”</span>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">Testimoni Singkat</h2>
+        <div class="card">
+          <div class="row">
+            <div style="font-weight:1000;">Rina • Cimahi</div>
+            <span class="tag">iPhone 11</span>
+          </div>
+          <p class="muted" style="margin:10px 0 0; line-height:1.7;">
+            Adminnya sabar jelasin, bisa cek-cek dulu, kondisi sesuai. Enak banget belinya.
+          </p>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="row">
+            <div style="font-weight:1000;">Dimas • Cibabat</div>
+            <span class="tag">iPhone 13</span>
+          </div>
+          <p class="muted" style="margin:10px 0 0; line-height:1.7;">
+            Barang mulus, baterai sesuai info. Bonus tempered dipasangin. Mantap.
+          </p>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <div class="row">
+            <div style="font-weight:1000;">Nisa • Cimahi Tengah</div>
+            <span class="tag">Trade-in</span>
+          </div>
+          <p class="muted" style="margin:10px 0 0; line-height:1.7;">
+            Proses trade-in cepat, penilaian jelas. Nggak bikin bingung.
+          </p>
+        </div>
+        <p class="muted2" style="margin:14px 0 0; font-size:12px;">
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">Checklist “Anti Zonk”</h2>
+        <p class="muted" style="margin:0; line-height:1.7;">
+          Ini yang bisa kamu cantumkan biar pengunjung merasa aman.
+        </p>
+        <ul class="list" style="margin-top:10px;">
+          <li>Cek IMEI & status perangkat</li>
+          <li>Cek Battery Health & charging</li>
+          <li>Test kamera depan/belakang, mic, speaker</li>
+          <li>Test Face ID / Touch ID</li>
+          <li>Test sinyal, Wi-Fi, Bluetooth</li>
+          <li>Konfirmasi kelengkapan (box/charger) jika ada</li>
+        </ul>
+
+        <div class="cta" style="margin-top:14px;">
+          <button class="btn primary" onclick="openWA('Halo Vezz Cell, saya mau cek unit dulu. Bisa dibantu rekomendasi sesuai budget?')">Konsultasi Sekarang</button>
+          <button class="btn" onclick="openWA('Halo Vezz Cell, saya mau tanya promo bonus casing/tempered untuk pembelian hari ini')">Tanya Promo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div id="faq" class="section-title">
+      <h2>FAQ</h2>
+      <span>Pertanyaan yang sering ditanya</span>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Apakah bisa COD di area Cimahi?</summary>
+        <p>Bisa sesuai kesepakatan. Untuk keamanan, pilih tempat ramai (misal area publik) dan lakukan pengecekan unit sebelum deal.</p>
+      </details>
+      <details>
+        <summary>Unit second apakah ada garansi?</summary>
+        <p>Jika ada garansi toko, tuliskan durasi dan ketentuannya di deskripsi produk. Ini meningkatkan kepercayaan pembeli.</p>
+      </details>
+      <details>
+        <summary>Bisa tukar tambah (trade-in)?</summary>
+        <p>Bisa. Tinggal kirim tipe iPhone, storage, battery health, kondisi fisik, dan foto unit supaya bisa ditaksir.</p>
+      </details>
+    </div>
+
+    <!-- LOKASI + MAPS -->
+    <div id="lokasi" class="section-title">
+      <h2>Lokasi Vezz Cell</h2>
+      <span>Cimahi Tengah</span>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2 style="margin:0 0 10px;">Alamat</h2>
+        <p class="muted" style="margin:0; line-height:1.7;">
+          Jl. Jend. H. Amir Machmud, Cigugur Tengah, Kec. Cimahi Tengah,<br/>
+          Kota Cimahi, Jawa Barat 40523
+        </p>
+
+        <div class="cta" style="margin-top:14px;">
+          <a class="btn primary" href="https://share.google/nxG9gxLQramCL6CL0" target="_blank" rel="noopener">Buka Google Maps</a>
+          <button class="btn" onclick="openWA('Halo Vezz Cell, saya mau datang ke toko. Boleh share patokan lokasi terdekat?')">Tanya Patokan</button>
+        </div>
+
+        <div class="card" style="margin-top:12px;">
+          <div class="row">
+            <div>
+              <div style="font-weight:1000;">Jam buka</div>
+              <div class="muted2" style="margin-top:4px;">Senin–Minggu: 10.00–21.00</div>
+            </div>
+            <span class="tag">Open Daily</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapbox">
+        <!-- Embed map pakai query alamat (lebih aman & biasanya pasti tampil) -->
+        <iframe
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Jl.%20Jend.%20H.%20Amir%20Machmud,%20Cigugur%20Tengah,%20Kec.%20Cimahi%20Tengah,%20Kota%20Cimahi,%20Jawa%20Barat%2040523&output=embed">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© <span id="y"></span> Vezz Cell — Cimahi.</div>
+      <div>WA/Telp: <b>08889610186</b></div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp -->
+  <button class="wa-float" onclick="openWA('Halo Vezz Cell, saya mau tanya stok iPhone yang ready')">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M20 12.1c0 4.4-3.6 8-8 8-1.4 0-2.8-.4-4-1l-3 1 1-2.9c-.7-1.2-1-2.6-1-4.1 0-4.4 3.6-8 8-8s8 3.6 8 8Z" stroke="#0b1b12" stroke-width="1.8" opacity=".9"/>
+      <path d="M9.3 8.9c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.6 1.5c.1.2.1.5-.1.7l-.5.6c-.1.1-.1.3 0 .4.6 1 1.4 1.8 2.4 2.4.1.1.3.1.4 0l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .5-.4.7-.4.3-1.2.6-2.2.4-2-.3-4.7-2.8-5.3-5.1-.2-.8.1-1.6.4-2Z" fill="#0b1b12" opacity=".9"/>
+    </svg>
+    Chat WhatsApp
+  </button>
+
+  <script>
+    // WhatsApp: ubah 0888... => 62888... (tanpa 0 di depan)
+    const WA_NUMBER = "628889610186";
+
+    // Katalog contoh — edit sesuai stok asli Vezz Cell
+    const products = [
+      { name:"iPhone 11", desc:"128GB • Battery 88% • Mulus • (contoh)", price: "Rp 5.299.000", tag:"Best Value" },
+      { name:"iPhone 12", desc:"128GB • Battery 86% • Fullset • (contoh)", price: "Rp 6.199.000", tag:"Upgrade Kamera" },
+      { name:"iPhone 13", desc:"128GB • Battery 90% • Mulus • (contoh)", price: "Rp 7.499.000", tag:"All-Rounder" },
+      { name:"iPhone XR", desc:"64GB • Battery 84% • Normal • (contoh)", price: "Rp 3.199.000", tag:"Budget" },
+      { name:"iPhone 11 Pro", desc:"64GB • Battery 85% • Mulus • (contoh)", price: "Rp 5.499.000", tag:"Kamera Pro" },
+      { name:"iPhone SE (2020)", desc:"64GB • Battery 87% • Normal • (contoh)", price: "Rp 2.399.000", tag:"Compact" },
+    ];
+
+    function openWA(text){
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, "_blank");
+    }
+
+    function card(p){
+      return `
+        <div class="card">
+          <div class="row">
+            <h3>${p.name}</h3>
+            <span class="tag">${p.tag}</span>
+          </div>
+          <div class="muted">${p.desc}</div>
+          <div class="row" style="margin-top:12px">
+            <div class="price">${p.price}</div>
+            <button class="btn primary" onclick="openWA('Halo Vezz Cell, saya minat ${p.name}. Masih ready? Boleh info kondisi & kelengkapannya ya.')">
+              Tanya Stok
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render(){
+      const q = (document.getElementById("q").value || "").toLowerCase().trim();
+      const filtered = products.filter(p =>
+        (p.name + " " + p.desc + " " + p.price + " " + p.tag).toLowerCase().includes(q)
+      );
+
+      document.getElementById("mini").innerHTML =
+        (filtered.slice(0,3).map(card).join("")) || `<div class="card muted">Tidak ada yang cocok. Coba kata lain (misal: 11 / 13 / fullset).</div>`;
+
+      document.getElementById("list").innerHTML =
+        (filtered.map(card).join("")) || `<div class="card muted">Tidak ada produk untuk pencarian ini.</div>`;
+    }
+
+    document.getElementById("y").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
